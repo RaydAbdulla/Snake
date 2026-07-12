@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دروستکەری QR Code</title>
+    <title>دروستکەری QR Code ی ڤیکتەر</title>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
-            --primary-color: #4f46e5;
-            --primary-hover: #4338ca;
-            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --card-bg: rgba(255, 255, 255, 0.95);
+            --primary-color: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --card-bg: rgba(255, 255, 255, 0.98);
         }
 
         * {
@@ -35,44 +35,47 @@
             border-radius: 24px;
             padding: 35px;
             width: 100%;
-            max-width: 450px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-width: 480px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             text-align: center;
-            transition: all 0.3s ease;
         }
 
         h1 {
-            color: #1f2937;
+            color: #0f172a;
             font-size: 24px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             font-weight: 700;
         }
 
         p {
-            color: #6b7280;
+            color: #64748b;
             font-size: 14px;
-            margin-bottom: 25px;
-        }
-
-        .input-group {
             margin-bottom: 25px;
         }
 
         input {
             width: 100%;
             padding: 14px 20px;
-            border: 2px solid #e5e7eb;
+            border: 2px solid #e2e8f0;
             border-radius: 12px;
             font-size: 16px;
             outline: none;
             transition: all 0.3s ease;
-            text-align: left; /* بۆ ئەوەی لینکەکان ڕێک بن */
+            text-align: left;
             dir: ltr;
+            margin-bottom: 20px;
         }
 
         input:focus {
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+        }
+
+        .download-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
         }
 
         button {
@@ -80,7 +83,7 @@
             padding: 14px;
             border: none;
             border-radius: 12px;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -89,147 +92,121 @@
         .btn-generate {
             background: var(--primary-color);
             color: white;
-            margin-bottom: 15px;
         }
 
         .btn-generate:hover {
             background: var(--primary-hover);
         }
 
-        .btn-download {
+        .btn-png {
+            background: #0ea5e9;
+            color: white;
+        }
+        .btn-png:hover { background: #0284c7; }
+
+        .btn-svg {
             background: #10b981;
             color: white;
-            display: none; /* سەرەتا وونە تا QR دروست دەبێت */
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
         }
+        .btn-svg:hover { background: #059669; }
 
-        .btn-download:hover {
-            background: #059669;
-        }
-
-        /* بەشی پیشاندانی QR Code */
         .qr-wrapper {
             display: flex;
             justify-content: center;
             align-items: center;
             margin: 25px 0;
-            min-height: 200px;
-            border: 2px dashed #e5e7eb;
+            min-height: 260px;
+            border: 2px dashed #cbd5e1;
             border-radius: 16px;
             padding: 20px;
-            background: #f9fafb;
+            background: #f8fafc;
         }
 
-        #qrcode img {
+        /* ستایلی ناوەوەی QR بۆ ئەوەی جوانتر دیار بێت */
+        #qrcode canvas, #qrcode svg {
+            max-width: 100% !important;
+            height: auto !important;
             border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-
-        /* ئەنیمەیشنی سادە بۆ دەرکەوتنی QR */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        #qrcode canvas, #qrcode img {
-            animation: fadeIn 0.4s ease forwards;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <h1>دروستکەری QR Code</h1>
-        <p>لینکەکەت لە خوارەوە بنوسە بۆ گۆڕینی بۆ QR Code</p>
+        <h1>دروستکەری QR Code ی Ultra HD</h1>
+        <p>لینکەکەت بنوسە و بە فۆرماتی ڤیکتەر (SVG) یان کوالێتی بەرزی (PNG) دایبەزێنە</p>
 
-        <div class="input-group">
-            <input type="url" id="qr-input" placeholder="https://example.com" value="https://google.com">
-        </div>
+        <input type="url" id="qr-input" placeholder="https://example.com" value="https://google.com">
 
-        <button class="btn-generate" onclick="generateQR()">دروستکردنی QR Code</button>
+        <button class="btn-generate" onclick="generateQR()">نوێکردنەوەی QR Code</button>
 
         <div class="qr-wrapper">
             <div id="qrcode"></div>
         </div>
 
-        <button class="btn-download" id="download-btn" onclick="downloadQR()">
-            داونلۆدکردنی وێنەکە (PNG)
-        </button>
+        <!-- بەشی دوگمەکانی داونلۆد بە دوو جۆری جیاواز -->
+        <div class="download-options">
+            <button class="btn-svg" onclick="downloadQR('svg')">داونلۆد (Vector SVG)</button>
+            <button class="btn-png" onclick="downloadQR('png')">داونلۆد (High-Res PNG)</button>
+        </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- هێنانەناوای کتێبخانەی پێشکەوتووی qr-code-styling بۆ کوالێتی بەرز و SVG -->
+    <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
     
     <script>
-        let qrcodeContainer = document.getElementById("qrcode");
-        let downloadBtn = document.getElementById("download-btn");
-        let qrInput = document.getElementById("qr-input");
-        let qrCodeInstance = null;
-
-        // فەنکشن بۆ دروستکردنی QR Code
-        function generateQR() {
-            let url = qrInput.value.trim();
+        let qrCode;
+        
+        // دروستکردنی ڕێکخستنی سەرەتایی QR Code بە کوالێتی بەرز (1000x1000 پیکسڵ)
+        function initQR() {
+            let url = document.getElementById("qr-input").value.trim();
             
+            qrCode = new QRCodeStyling({
+                width: 1000,   // قەبارەی ڕاستەقینەی وێنەکە بۆ ئەوەی تەڵخ نەبێت
+                height: 1000,
+                type: "svg",   // بەکارهێنانی SVG بۆ شاشەکە
+                data: url,
+                dotsOptions: {
+                    color: "#0f172a", // ڕەنگی خاڵەکان (تۆخ)
+                    type: "square"    // شێوازی خاڵەکان (دەتوانیت بیگۆڕیت بۆ rounded, dots, extra-rounded)
+                },
+                backgroundOptions: {
+                    color: "#ffffff",
+                },
+                imageOptions: {
+                    crossOrigin: "anonymous",
+                    margin: 0
+                }
+            });
+
+            let container = document.getElementById("qrcode");
+            container.innerHTML = ""; // پاککردنەوەی پێشوو
+            qrCode.append(container);
+        }
+
+        // فەنکشن بۆ کاتی گۆڕینی لینکەکە
+        function generateQR() {
+            let url = document.getElementById("qr-input").value.trim();
             if (url === "") {
                 alert("تکایە سەرەتا لینکێک بنوسە!");
                 return;
             }
-
-            // پاککردنەوەی ناواخنی کۆن ئەگەر هەبێت
-            qrcodeContainer.innerHTML = "";
-
-            // دروستکردنی مۆدێلی نوێی QR Code
-            qrCodeInstance = new QRCode(qrcodeContainer, {
-                text: url,
-                width: 200,
-                height: 200,
-                colorDark : "#000000",
-                colorLight : "#ffffff",
-                correctLevel : QRCode.CorrectLevel.H
+            qrCode.update({
+                data: url
             });
-
-            // دەرخستنی دوگمەی داونلۆد دوای دروستبوون
-            // کەمێک تێپەڕینی کات دادەنێین تا دڵنیا بین Image دروستبووە لەناو DOM
-            setTimeout(() => {
-                let qrImg = qrcodeContainer.querySelector("img");
-                if (qrImg) {
-                    downloadBtn.style.display = "flex";
-                }
-            }, 100);
         }
 
-        // فەنکشن بۆ داونلۆدکردنی وێنەکە
-        function downloadQR() {
-            let qrImg = qrcodeContainer.querySelector("img");
-            let qrCanvas = qrcodeContainer.querySelector("canvas");
-
-            if (qrImg && qrImg.src) {
-                // ئەگەر وێنەکە ئامادەبوو
-                triggerDownload(qrImg.src);
-            } else if (qrCanvas) {
-                // ئەگەر تەنها Canvas ئامادەبوو (بۆ هەندێک براوزەر)
-                let canvasUrl = qrCanvas.toDataURL("image/png");
-                triggerDownload(canvasUrl);
-            } else {
-                alert("هەڵەیەک ڕوویدا لە کاتی داونلۆدکردن!");
-            }
+        // فەنکشن بۆ داونلۆدکردن بە فۆرماتی دیاریکراو
+        function downloadQR(format) {
+            let fileName = "qrcode-" + Date.now();
+            qrCode.download({ 
+                name: fileName, 
+                extension: format // لێرەدا دەبێتە 'png' یان 'svg'
+            });
         }
 
-        // دروستکردنی لۆژیکی کلیک و داونلۆد
-        function triggerDownload(urlData) {
-            let downloadLink = document.createElement("a");
-            downloadLink.href = urlData;
-            downloadLink.download = "qrcode-" + Date.now() + ".png";
-            document.body.appendChild(downloadLink);
-            downloadLink.click();
-            document.body.removeChild(downloadLink);
-        }
-
-        // دروستکردنی یەکەم QR Code بە شێوازی خۆکار لە کاتی کردنەوەی پەیجەکە
-        window.onload = function() {
-            generateQR();
-        };
+        // لە کاتی کردنەوەی پەیجەکە خۆکارانە دروست دەبێت
+        window.onload = initQR;
     </script>
 </body>
 </html>
